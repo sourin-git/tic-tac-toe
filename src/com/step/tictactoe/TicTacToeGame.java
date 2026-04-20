@@ -16,15 +16,26 @@ public class TicTacToeGame {
         String currentPlayer = decideFirstPlayer();
         char humanSymbol = currentPlayer.equals(HUMAN_PLAYER) ? 'X' : 'O';
         char computerSymbol = currentPlayer.equals(COMPUTER_PLAYER) ? 'X' : 'O';
-        int slot = getUserSlot(scanner);
-        int[] position = convertSlotToPosition(slot);
 
         printBoard(board);
         System.out.println("First player: " + currentPlayer);
         System.out.println(HUMAN_PLAYER + " symbol: " + humanSymbol);
         System.out.println(COMPUTER_PLAYER + " symbol: " + computerSymbol);
+
+        int slot = getUserSlot(scanner);
+        int[] position = convertSlotToPosition(slot);
+        boolean isValidMove = isValidMove(board, position[0], position[1]);
+
         System.out.println("Selected slot: " + slot);
         System.out.println("Row: " + position[0] + ", Column: " + position[1]);
+
+        if (isValidMove) {
+            board[position[0]][position[1]] = humanSymbol;
+            System.out.println("Move accepted.");
+            printBoard(board);
+        } else {
+            System.out.println("Move rejected. Enter an empty slot from 1 to 9.");
+        }
     }
 
     private static int getUserSlot(Scanner scanner) {
@@ -36,6 +47,14 @@ public class TicTacToeGame {
         int row = (slot - 1) / BOARD_SIZE;
         int column = (slot - 1) % BOARD_SIZE;
         return new int[]{row, column};
+    }
+
+    private static boolean isValidMove(char[][] board, int row, int column) {
+        if (row < 0 || row >= BOARD_SIZE || column < 0 || column >= BOARD_SIZE) {
+            return false;
+        }
+
+        return board[row][column] == EMPTY_CELL;
     }
 
     private static String decideFirstPlayer() {
