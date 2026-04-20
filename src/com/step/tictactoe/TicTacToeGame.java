@@ -17,17 +17,25 @@ public class TicTacToeGame {
         char humanSymbol = currentPlayer.equals(HUMAN_PLAYER) ? 'X' : 'O';
         char computerSymbol = currentPlayer.equals(COMPUTER_PLAYER) ? 'X' : 'O';
         int slot = getUserSlot(scanner);
+        int[] position = convertSlotToPosition(slot);
 
         printBoard(board);
         System.out.println("First player: " + currentPlayer);
         System.out.println(HUMAN_PLAYER + " symbol: " + humanSymbol);
         System.out.println(COMPUTER_PLAYER + " symbol: " + computerSymbol);
         System.out.println("Selected slot: " + slot);
+        System.out.println("Row: " + position[0] + ", Column: " + position[1]);
     }
 
     private static int getUserSlot(Scanner scanner) {
         System.out.print("Enter a slot number (1-9): ");
         return scanner.nextInt();
+    }
+
+    private static int[] convertSlotToPosition(int slot) {
+        int row = (slot - 1) / BOARD_SIZE;
+        int column = (slot - 1) % BOARD_SIZE;
+        return new int[]{row, column};
     }
 
     private static String decideFirstPlayer() {
