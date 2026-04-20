@@ -1,6 +1,7 @@
 package com.step.tictactoe;
 
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToeGame {
 
@@ -11,14 +12,22 @@ public class TicTacToeGame {
 
     public static void main(String[] args) {
         char[][] board = createBoard();
+        Scanner scanner = new Scanner(System.in);
         String currentPlayer = decideFirstPlayer();
         char humanSymbol = currentPlayer.equals(HUMAN_PLAYER) ? 'X' : 'O';
         char computerSymbol = currentPlayer.equals(COMPUTER_PLAYER) ? 'X' : 'O';
+        int slot = getUserSlot(scanner);
 
         printBoard(board);
         System.out.println("First player: " + currentPlayer);
         System.out.println(HUMAN_PLAYER + " symbol: " + humanSymbol);
         System.out.println(COMPUTER_PLAYER + " symbol: " + computerSymbol);
+        System.out.println("Selected slot: " + slot);
+    }
+
+    private static int getUserSlot(Scanner scanner) {
+        System.out.print("Enter a slot number (1-9): ");
+        return scanner.nextInt();
     }
 
     private static String decideFirstPlayer() {
