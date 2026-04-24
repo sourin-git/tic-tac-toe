@@ -30,7 +30,7 @@ public class TicTacToeGame {
         System.out.println("Row: " + position[0] + ", Column: " + position[1]);
 
         if (isValidMove) {
-            board[position[0]][position[1]] = humanSymbol;
+            placeMove(board, position[0], position[1], humanSymbol);
             System.out.println("Move accepted.");
             printBoard(board);
         } else {
@@ -55,6 +55,10 @@ public class TicTacToeGame {
         }
 
         return board[row][column] == EMPTY_CELL;
+    }
+
+    private static void placeMove(char[][] board, int row, int column, char symbol) {
+        board[row][column] = symbol;
     }
 
     private static String decideFirstPlayer() {
