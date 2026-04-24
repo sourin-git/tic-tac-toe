@@ -17,40 +17,64 @@ public class TicTacToeGame {
         String currentPlayer = decideFirstPlayer();
         char humanSymbol = currentPlayer.equals(HUMAN_PLAYER) ? 'X' : 'O';
         char computerSymbol = currentPlayer.equals(COMPUTER_PLAYER) ? 'X' : 'O';
+        char currentSymbol = currentPlayer.equals(HUMAN_PLAYER) ? humanSymbol : computerSymbol;
 
         printBoard(board);
         System.out.println("First player: " + currentPlayer);
         System.out.println(HUMAN_PLAYER + " symbol: " + humanSymbol);
         System.out.println(COMPUTER_PLAYER + " symbol: " + computerSymbol);
 
-        int slot = getUserSlot(scanner);
-        int[] position = convertSlotToPosition(slot);
-        boolean isValidMove = isValidMove(board, position[0], position[1]);
+        while (true) {
+            int slot;
 
-        System.out.println("Selected slot: " + slot);
-        System.out.println("Row: " + position[0] + ", Column: " + position[1]);
+            if (currentPlayer.equals(HUMAN_PLAYER)) {
+                slot = getValidHumanSlot(scanner, board);
+                System.out.println("Human selected slot: " + slot);
+            } else {
+                slot = getComputerSlot(board);
+                System.out.println("Computer selected slot: " + slot);
+            }
 
-        if (isValidMove) {
-            placeMove(board, position[0], position[1], humanSymbol);
-            System.out.println("Move accepted.");
+            int[] position = convertSlotToPosition(slot);
+            placeMove(board, position[0], position[1], currentSymbol);
             printBoard(board);
 
-            if (hasEmptyCell(board)) {
-                int computerSlot = getComputerSlot(board);
-                int[] computerPosition = convertSlotToPosition(computerSlot);
-
-                placeMove(board, computerPosition[0], computerPosition[1], computerSymbol);
-                System.out.println("Computer selected slot: " + computerSlot);
-                printBoard(board);
+            if (hasWinner(board, currentSymbol)) {
+                System.out.println(currentPlayer + " wins.");
+                break;
             }
-        } else {
-            System.out.println("Move rejected. Enter an empty slot from 1 to 9.");
+
+            if (isDraw(board)) {
+                System.out.println("Game is a draw.");
+                break;
+            }
+
+            if (currentPlayer.equals(HUMAN_PLAYER)) {
+                currentPlayer = COMPUTER_PLAYER;
+                currentSymbol = computerSymbol;
+            } else {
+                currentPlayer = HUMAN_PLAYER;
+                currentSymbol = humanSymbol;
+            }
         }
     }
 
     private static int getUserSlot(Scanner scanner) {
         System.out.print("Enter a slot number (1-9): ");
         return scanner.nextInt();
+    }
+
+    private static int getValidHumanSlot(Scanner scanner, char[][] board) {
+        while (true) {
+            int slot = getUserSlot(scanner);
+            int[] position = convertSlotToPosition(slot);
+
+            if (isValidMove(board, position[0], position[1])) {
+                return slot;
+            }
+
+            System.out.println("Move rejected. Enter an empty slot from 1 to 9.");
+        }
     }
 
     private static int[] convertSlotToPosition(int slot) {
@@ -92,6 +116,14 @@ public class TicTacToeGame {
         }
 
         return false;
+    }
+
+    private static boolean hasWinner(char[][] board, char symbol) {
+        return false;
+    }
+
+    private static boolean isDraw(char[][] board) {
+        return !hasEmptyCell(board);
     }
 
     private static String decideFirstPlayer() {
