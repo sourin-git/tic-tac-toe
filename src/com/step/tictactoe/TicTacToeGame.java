@@ -137,7 +137,7 @@ public class TicTacToeGame {
     }
 
     private static boolean isDraw(char[][] board) {
-        return !hasEmptyCell(board);
+        return !hasEmptyCell(board) && !hasWinner(board, 'X') && !hasWinner(board, 'O');
     }
 
     private static String decideFirstPlayer() {
