@@ -119,7 +119,21 @@ public class TicTacToeGame {
     }
 
     private static boolean hasWinner(char[][] board, char symbol) {
-        return false;
+        for (int index = 0; index < BOARD_SIZE; index++) {
+            if (board[index][0] == symbol && board[index][1] == symbol && board[index][2] == symbol) {
+                return true;
+            }
+
+            if (board[0][index] == symbol && board[1][index] == symbol && board[2][index] == symbol) {
+                return true;
+            }
+        }
+
+        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
+            return true;
+        }
+
+        return board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol;
     }
 
     private static boolean isDraw(char[][] board) {
