@@ -9,6 +9,7 @@ public class TicTacToeGame {
     private static final char EMPTY_CELL = '-';
     private static final String HUMAN_PLAYER = "Human";
     private static final String COMPUTER_PLAYER = "Computer";
+    private static final Random RANDOM = new Random();
 
     public static void main(String[] args) {
         char[][] board = createBoard();
@@ -33,6 +34,15 @@ public class TicTacToeGame {
             placeMove(board, position[0], position[1], humanSymbol);
             System.out.println("Move accepted.");
             printBoard(board);
+
+            if (hasEmptyCell(board)) {
+                int computerSlot = getComputerSlot(board);
+                int[] computerPosition = convertSlotToPosition(computerSlot);
+
+                placeMove(board, computerPosition[0], computerPosition[1], computerSymbol);
+                System.out.println("Computer selected slot: " + computerSlot);
+                printBoard(board);
+            }
         } else {
             System.out.println("Move rejected. Enter an empty slot from 1 to 9.");
         }
@@ -61,9 +71,31 @@ public class TicTacToeGame {
         board[row][column] = symbol;
     }
 
+    private static int getComputerSlot(char[][] board) {
+        while (true) {
+            int slot = RANDOM.nextInt(9) + 1;
+            int[] position = convertSlotToPosition(slot);
+
+            if (isValidMove(board, position[0], position[1])) {
+                return slot;
+            }
+        }
+    }
+
+    private static boolean hasEmptyCell(char[][] board) {
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                if (board[row][column] == EMPTY_CELL) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     private static String decideFirstPlayer() {
-        Random random = new Random();
-        int tossResult = random.nextInt(2);
+        int tossResult = RANDOM.nextInt(2);
 
         if (tossResult == 0) {
             return HUMAN_PLAYER;
